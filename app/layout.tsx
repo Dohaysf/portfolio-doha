@@ -1,18 +1,30 @@
+
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const police = Bricolage_Grotesque({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "Doha Yousfi, ingénieure full stack",
-  description: "Portfolio de Doha Yousfi : projets, parcours et compétences.",
+  title: "Doha Yousfi | Computer Engineer & Full-Stack Developer",
+  description:
+    "Personal portfolio of Doha Yousfi, Computer Engineering student and Full-Stack Developer. Discover my skills, projects and professional journey.",
+  keywords: [
+    "Doha Yousfi",
+    "Computer Engineer",
+    "Full-Stack Developer",
+    "Portfolio",
+    "React",
+    "Next.js",
+    "Spring Boot",
+  ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="fr" className="scroll-smooth">
-      <body className={police.className}>{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,34 +1,78 @@
-import Liste from "@/components/Liste";
-import Projets from "@/components/Projets";
+
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
 import Section from "@/components/Section";
-import { competences, parcours, profil } from "@/data/portfolio";
+import Projets from "@/components/Projets";
+import Contact from "@/components/Contact";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import Experience from "@/components/Experience";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-4xl px-5">
-      <nav className="flex flex-wrap gap-6 py-5 text-accent underline underline-offset-4">
-        <a href="#projets">Projets</a>
-        <a href="#parcours">Parcours</a>
-        <a href="#competences">Compétences</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <header className="pt-12 pb-16">
-        <h1 className="text-[clamp(2.8rem,10vw,6.5rem)] font-bold leading-none tracking-tight">
-          {profil.nom}
-          <span className="block w-fit bg-[linear-gradient(transparent_62%,var(--mark)_62%)]">{profil.titre}</span>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg">{profil.resume}</p>
-      </header>
-      <Section id="projets" titre="Projets"><Projets /></Section>
-      <Section id="parcours" titre="Expérience et formation"><Liste lignes={parcours} /></Section>
-      <Section id="competences" titre="Compétences"><Liste lignes={competences} /></Section>
-      <Section id="contact" titre="Contact">
-        <div className="flex flex-col gap-2 text-accent underline">
-          <a href={`mailto:${profil.email}`}>{profil.email}</a>
-          <a href={profil.github}>GitHub</a>
-          <a href={profil.linkedin}>LinkedIn</a>
-        </div>
-      </Section>
-    </main>
+    <>
+      {/* NAVIGATION */}
+      <Navbar />
+
+      {/* HERO SECTION */}
+      <Hero />
+
+      <main>
+        {/* ABOUT SECTION */}
+        <Section
+          id="about"
+          titre="About me"
+        >
+          <Reveal>
+            <About />
+          </Reveal>
+        </Section>
+
+        {/* PROJECTS SECTION */}
+        <Section
+          id="projects"
+          titre="Selected projects"
+        >
+          <Reveal>
+            <Projets />
+          </Reveal>
+        </Section>
+
+        {/* SKILLS SECTION */}
+        <Section
+          id="skills"
+          titre="Technical skills"
+        >
+          <Reveal>
+            <Skills />
+          </Reveal>
+        </Section>
+
+        {/* EXPERIENCE & EDUCATION */}
+        <Section
+          id="journey"
+          titre="My journey"
+        >
+          <Reveal>
+            <Experience />
+          </Reveal>
+        </Section>
+
+        {/* CONTACT SECTION */}
+        <Section
+          id="contact"
+          titre="Let's connect"
+        >
+          <Reveal>
+            <Contact />
+          </Reveal>
+        </Section>
+      </main>
+
+      {/* FOOTER */}
+      <Footer />
+    </>
   );
 }
