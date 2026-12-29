@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root { --bg: #eef2f8; --ink: #13203b; --blue: #2447d8; --mark: #ffd84d; --border: #c5cfe2; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101a30; --ink: #e8edf8; --blue: #9db2ff; --mark: #8a6d00; --border: #2e3c5e; }
+}
+
+@theme inline {
+  --color-accent: var(--blue);
+  --color-line: var(--border);
+}
+
+body { background: var(--bg); color: var(--ink); }
