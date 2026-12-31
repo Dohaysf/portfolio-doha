@@ -1,0 +1,45 @@
+:root { --color-forest: #6e1f36; }
+body { background: #f8f0e3; overflow-x: hidden; }
+.lettrage { display: block; overflow: visible; max-width: 100%; margin-inline: auto; }
+.trait { fill: none; stroke: #6e1f36; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: url(#rien); opacity: .8; stroke-dasharray: 0 999; }
+.propre .trait { opacity: 1; transition: opacity .6s; }
+.geant { width: 100%; }
+.nom { width: min(100%, 34rem); }
+.titre { height: clamp(1.8rem, 5vw, 3.5rem); width: 100%; }
+
+.atelier { max-width: 70rem; margin: auto; padding: 3rem 1.5rem; display: grid; justify-items: center; gap: 2rem; color: #6e1f36; }
+.atelier-btn { background: #6e1f36; color: #f8f0e3; padding: .8rem 2rem; border-radius: 99px; font-weight: 700; }
+.chiffres { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; text-align: center; }
+.chiffres b { display: block; font: 700 2.8rem Georgia, serif; }
+
+.paint-frame { position: relative; width: min(100%, 20rem); margin: 0; padding: 1rem 1rem .5rem; background: #fffdf8; box-shadow: 0 18px 40px #6e1f3626; rotate: -2deg; text-align: center; }
+.tape { position: absolute; z-index: 2; width: 6rem; height: 1.8rem; background: #e6d3a8cc; top: -.8rem; }
+.tape-a { left: -1.5rem; rotate: -35deg; } .tape-b { right: -1.5rem; rotate: 35deg; }
+.paint-picture { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+.sketch { position: absolute; inset: 0; isolation: isolate; clip-path: inset(0 0 100% 0); animation: esquisser 1.8s 2.5s ease forwards; }
+.sketch img, .paint-picture svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sketch img { filter: grayscale(1); }
+.sketch .sketch-light { filter: grayscale(1) invert(1) blur(5px); mix-blend-mode: color-dodge; }
+.paint-picture mask path { fill: none; stroke: #fff; stroke-width: 100; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: colorer 3.5s 4.3s ease-in-out forwards; }
+
+.petit-pinceau { position: fixed; top: 0; left: 0; z-index: 60; width: 14px; height: 50px; pointer-events: none; rotate: 0deg; border-radius: 4px 4px 50% 50%; background: linear-gradient(#b98552 55%, #aaa39c 55% 68%, #6e1f36 68%); }
+
+#projects { position: relative; isolation: isolate; }
+#projects::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: repeating-linear-gradient(#6e1f36 0 30px, #7a2740 30px 38px); clip-path: inset(0 100% 0 0); transition: clip-path 1.4s ease; }
+#projects.actif::before { clip-path: inset(0 0 0 0); }
+#projects::after { content: ""; position: absolute; top: 0; left: -20vw; width: 7rem; height: 22rem; max-height: 100%; opacity: 0; border-radius: 1rem 1rem 50% 50%; background: linear-gradient(#b98552 55%, #aaa39c 55% 68%, #6e1f36 68%); pointer-events: none; }
+#projects.actif::after { animation: balayer 1.4s ease; }
+#projects .trait { stroke: #f8f0e3; }
+
+footer::before, footer::after { content: ""; position: fixed; z-index: 70; bottom: -10rem; width: 1.4rem; height: 6rem; border-radius: 6px 6px 50% 50%; background: linear-gradient(#b98552 55%, #aaa39c 55% 68%, #6e1f36 68%); box-shadow: -4rem 2rem 0 -2px #6e1f36, 4rem 3rem 0 -2px #b98552; pointer-events: none; opacity: 0; }
+footer::before { left: 0; } footer::after { right: 0; }
+footer.actif::before { animation: rejoindre-g 1.8s ease forwards; }
+footer.actif::after { animation: rejoindre-d 1.8s ease forwards; }
+a[aria-label="Back to top"] { background: #6e1f36; color: #f8f0e3; border-radius: 99px; padding: .8rem; }
+
+@keyframes esquisser { to { clip-path: inset(0); } }
+@keyframes colorer { to { stroke-dashoffset: 0; } }
+@keyframes balayer { from { left: -20vw; opacity: 1; rotate: -15deg; } to { left: 110%; opacity: 1; rotate: 15deg; } }
+@keyframes rejoindre-g { from { opacity: 1; left: 0; bottom: 60vh; rotate: -60deg; } to { opacity: 0; left: 50%; bottom: 2rem; rotate: 0deg; } }
+@keyframes rejoindre-d { from { opacity: 1; right: 0; bottom: 60vh; rotate: 60deg; } to { opacity: 0; right: 50%; bottom: 2rem; rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; } }

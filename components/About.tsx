@@ -1,104 +1,48 @@
+"use client";
+import { useEffect, useRef, type PointerEvent } from "react";
 
-import {
-  Code2,
-  Lightbulb,
-  Layers3,
-  GraduationCap,
-  Target,
-} from "lucide-react";
-
-const points = [
-  {
-    icon: Code2,
-    titre: "Full-Stack Development",
-    description:
-      "Designing and developing complete web applications, from frontend interfaces to backend services.",
-  },
-  {
-    icon: Lightbulb,
-    titre: "Creative Thinking",
-    description:
-      "Exploring innovative ideas and transforming them into practical digital solutions.",
-  },
-  {
-    icon: Layers3,
-    titre: "Software Engineering",
-    description:
-      "Building structured, maintainable and scalable applications.",
-  },
-  {
-    icon: GraduationCap,
-    titre: "Continuous Learning",
-    description:
-      "Discovering new technologies and continuously improving my technical skills.",
-  },
-  {
-    icon: Target,
-    titre: "Problem Solving",
-    description:
-      "Analyzing challenges and developing efficient solutions.",
-  },
+const panels = [
+  ["Qui je suis", "Ingénieure en informatique, diplômée de l’ENSA Oujda."],
+  ["Ce que je construis", "Des applications web full-stack, de l’interface jusqu’à l’API."],
+  ["Mon domaine", "L’intelligence artificielle intégrée au web : LLM, RAG et agents conversationnels."],
+  ["Sur le terrain", "Deux stages chez Heuristik Partners Maroc, sur les projets SGUM et MedAssist."],
 ];
 
+function light(e: PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", e.clientX - r.left + "px");
+  e.currentTarget.style.setProperty("--my", e.clientY - r.top + "px");
+}
+
 export default function About() {
+  const box = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const move = () => {
+      const s = box.current, t = track.current;
+      if (!s || !t) return;
+      const p = Math.min(1, Math.max(0, -s.getBoundingClientRect().top / (s.offsetHeight - window.innerHeight)));
+      t.style.transform = `translateX(${-p * Math.max(0, t.scrollWidth - window.innerWidth)}px)`;
+      s.style.setProperty("--a", String(p));
+    };
+    move();
+    window.addEventListener("scroll", move, { passive: true });
+    window.addEventListener("resize", move);
+    return () => { window.removeEventListener("scroll", move); window.removeEventListener("resize", move); };
+  }, []);
   return (
-    <div className="about-layout">
-      <div className="about-intro">
-        <span className="section-number">WHO I AM</span>
-
-        <h3 className="about-heading">
-          Engineering with
-          <span> curiosity & creativity.</span>
-        </h3>
-
-        <p className="text-muted leading-8">
-          I am a Computer Engineering student at ENSAO,
-          passionate about software engineering,
-          full-stack development and digital innovation.
-        </p>
-
-        <p className="mt-5 text-muted leading-8">
-          Through my academic and professional projects,
-          I have gained experience in designing web
-          applications, developing backend systems and
-          working with different technologies.
-          I enjoy learning, solving technical problems
-          and creating useful digital experiences.
-        </p>
-
-        <a
-          href="/cv/Doha-Yousfi-CV.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-secondary mt-7 inline-flex"
-        >
-          Download my CV ↗
-        </a>
-      </div>
-
-      <div className="about-points">
-        {points.map((point, index) => {
-          const Icon = point.icon;
-
-          return (
-            <article
-              key={point.titre}
-              className="about-point apparait"
-              style={{
-                animationDelay: `${index * 100}ms`,
-              }}
-            >
-              <div className="about-icon">
-                <Icon size={23} />
-              </div>
-
-              <h3>{point.titre}</h3>
-
-              <p>{point.description}</p>
+    <section id="about" className="story" lang="fr" ref={box}>
+      <div className="view">
+        <h2>À propos de moi</h2>
+        <div className="track" ref={track}>
+          {panels.map(([t, d], i) => (
+            <article key={t} onPointerMove={light}>
+              <span>0{i + 1}</span><h3>{t}</h3><p>{d}</p>
             </article>
-          );
-        })}
+          ))}
+        </div>
+        <div className="gauge" />
       </div>
-    </div>
+    </section>
   );
 }

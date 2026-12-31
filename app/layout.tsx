@@ -1,29 +1,17 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Doha Yousfi | Computer Engineer & Full-Stack Developer",
-  description:
-    "Personal portfolio of Doha Yousfi, Computer Engineering student and Full-Stack Developer. Discover my skills, projects and professional journey.",
-  keywords: [
-    "Doha Yousfi",
-    "Computer Engineer",
-    "Full-Stack Developer",
-    "Portfolio",
-    "React",
-    "Next.js",
-    "Spring Boot",
-  ],
+  title: "Doha Yousfi | Full-Stack & AI Engineer",
+  description: "Portfolio of Doha Yousfi, Computer Engineer: full-stack web applications and AI integration.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Figtree:wght@400;500;700&display=swap" />
+      </head>
       <body>{children}</body>
     </html>
   );

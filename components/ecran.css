@@ -1,0 +1,22 @@
+.ecran { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: repeat(8, 1fr); pointer-events: none; animation: partir 2s forwards; }
+.rang { position: relative; }
+.rang span { position: absolute; inset: -2px 0; background: repeating-linear-gradient(#6e1f36 0 14px, #7d2841 14px 18px); clip-path: inset(0 100% 0 0); animation: couvrir .55s var(--d) ease-in-out forwards, decouvrir .5s calc(var(--d) + 1.05s) ease-in-out forwards; }
+.rang svg { position: absolute; top: 20%; left: -8rem; width: 8rem; height: 60%; z-index: 1; animation: courir .55s var(--d) ease-in-out forwards; }
+.retour { transform: scaleX(-1); }
+.ecran p { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #f8f0e3; font: italic 700 clamp(2.5rem, 9vw, 7rem) Georgia, serif; animation: mot 1.6s forwards; }
+
+.detail { opacity: 0; }
+.detail-peint { animation: detail .9s ease both; }
+
+@keyframes couvrir { to { clip-path: inset(0 0 0 0); } }
+@keyframes decouvrir { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+@keyframes courir { to { left: 100%; } }
+@keyframes mot { 0%, 25% { opacity: 0; transform: scale(.8); } 45%, 65% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; } }
+@keyframes partir { to { visibility: hidden; } }
+@keyframes detail { from { opacity: 0; translate: 0 2rem; clip-path: inset(0 100% 0 0); } to { opacity: 1; translate: 0 0; clip-path: inset(-30px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ecran { display: none; }
+  .detail { opacity: 1; }
+  .detail-peint { animation: none; }
+}
